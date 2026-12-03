@@ -1,0 +1,39 @@
+$ forge test
+No files changed, compilation skipped
+
+Ran 2 tests for test/StakingInvariant.t.sol:StakingInvariantTest
+[PASS]
+StakingInvariantTest invariants:
+[PASS] invariant_noOverWithdraw
+[PASS] invariant_rewardTokenSolvent
+[PASS] invariant_totalStakedMatchesBalances
+ StakingInvariantTest invariants (runs: 256, calls: 16384, reverts: 0)
+
+╭----------------+--------------+-------+---------+----------╮
+| Contract       | Selector     | Calls | Reverts | Discards |
++============================================================+
+| StakingHandler | advanceTime  | 3241  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| StakingHandler | claim        | 3157  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| StakingHandler | notifyReward | 3403  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| StakingHandler | stake        | 3304  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| StakingHandler | withdraw     | 3279  | 0       | 0        |
+╰----------------+--------------+-------+---------+----------╯
+
+[PASS] test_deterministic_replay() (gas: 5305758)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 13.90s (13.91s CPU time)
+
+Ran 1 test suite in 13.91s (13.90s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+
+$ forge test --match-test test_deterministic_replay -vv
+Ran 1 test for test/StakingInvariant.t.sol:StakingInvariantTest
+[PASS] test_deterministic_replay() (gas: 5305758)
+  totalStaked: 47552999999999999954658
+  sumEarned: 554867219986661244931
+  totalClaimed: 16468942875609376179534
+  poolRewardBalance: 139685057124390623820444
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 15.30ms (8.95ms CPU time)
+Ran 1 test suite in 25.49ms (15.30ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
