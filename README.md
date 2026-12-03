@@ -7,19 +7,12 @@ Most invariant examples are either a toy counter or a full protocol with dozens 
 ## Quick start
 
 ```bash
-git clone --recursive https://github.com/moonsc112-afk/foundry-invariant-starter.git
+git clone https://github.com/moonsc112-afk/foundry-invariant-starter.git
 cd foundry-invariant-starter
 forge test
 ```
 
-If you cloned without `--recursive`:
-
-```bash
-forge install foundry-rs/forge-std
-forge test
-```
-
-`forge-std` is vendored under `lib/`, so the repo also works as a plain clone.
+`forge-std` 1.9.7 is vendored under `lib/`, so no submodule or install step is needed.
 
 ## What it checks
 
@@ -86,7 +79,7 @@ The selector table is omitted here. It shows one row per handler function with c
 - The target is a toy staking pool, not a production protocol. The point is the harness shape.
 - A bug in the handler can hide a bug in the target. Keep the handler small and review the ledger updates.
 - The replay is one sequence. For a real failure, use Foundry's shrinking output first.
-- The repo vendors `forge-std` 1.9.7. Update it with `forge update` if you use a different Foundry version.
+- The repo vendors `forge-std` 1.9.7. Replace `lib/forge-std` with the version that matches your Foundry release if needed.
 
 ## License
 
